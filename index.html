@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyGenius AI - Smart Learning</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>StudyGenius</h2>
+        <small>AI LEARNING</small>
+      </div>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <nav>
+      <button class="nav-item active" data-task="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+
+      <button class="nav-item" data-task="summary">
+        <span>▤</span> AI Notes
+      </button>
+
+      <button class="nav-item" data-task="questions">
+        <span>✎</span> Question Answers
+      </button>
+
+      <button class="nav-item" data-task="mcq">
+        <span>☷</span> MCQ Quiz
+      </button>
+
+      <button class="nav-item" data-task="flashcards">
+        <span>▣</span> Flashcards
+      </button>
+
+      <button class="nav-item" data-task="chat">
+        <span>✧</span> AI Study Chat
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade">
+        <span>✦</span>
+        <h3>Study Smarter!</h3>
+        <p>Learn faster with AI-powered tools.</p>
+        <button id="exploreBtn">Explore Tools</button>
+      </div>
+      <small>StudyGenius AI © 2026</small>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p>Your personal AI learning assistant</p>
+      </div>
+
+      <div class="top-actions">
+        <select id="language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+        </select>
+        <div class="avatar">S</div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <span class="welcome-tag">✦ AI POWERED LEARNING</span>
+        <h1>Learn Smarter,<br>Not Harder!</h1>
+        <p>Make your study tasks easier with AI.</p>
+      </div>
+      <div class="welcome-icon">🎓</div>
+    </section>
+
+    <!-- TOOL CARDS -->
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>AI Study Tools</h2>
+          <p>Choose your learning assistant</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+
+        <button class="tool-card blue" data-task="summary">
+          <span class="tool-icon">📚</span>
+          <h3>AI Notes</h3>
+          <p>Convert long notes into short summaries.</p>
+          <span class="tool-link">Start Learning →</span>
+        </button>
+
+        <button class="tool-card purple" data-task="questions">
+          <span class="tool-icon">💡</span>
+          <h3>Question Answers</h3>
+          <p>Generate questions and answers.</p>
+          <span class="tool-link">Start Learning →</span>
+        </button>
+
+        <button class="tool-card orange" data-task="mcq">
+          <span class="tool-icon">📝</span>
+          <h3>MCQ Generator</h3>
+          <p>Create multiple choice quizzes.</p>
+          <span class="tool-link">Start Learning →</span>
+        </button>
+
+        <button class="tool-card green" data-task="flashcards">
+          <span class="tool-icon">🗂️</span>
+          <h3>Flashcards</h3>
+          <p>Remember important concepts.</p>
+          <span class="tool-link">Start Learning →</span>
+        </button>
+
+        <button class="tool-card pink" data-task="chat">
+          <span class="tool-icon">🤖</span>
+          <h3>AI Study Chat</h3>
+          <p>Ask questions about your subjects.</p>
+          <span class="tool-link">Start Learning →</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- GENERATOR -->
+    <section class="section generator-section" id="generator">
+
+      <div class="section-heading">
+        <div>
+          <h2 id="generatorTitle">Create AI Study Notes</h2>
+          <p>Enter your study material and let AI help you.</p>
+        </div>
+        <span class="ai-badge">✦ AI TOOL</span>
+      </div>
+
+      <div class="generator-card">
+
+        <div class="upload-zone" id="uploadZone">
+          <input
+            type="file"
+            id="fileInput"
+            accept=".txt,.md,.csv,.json"
+            hidden
+          />
+
+          <div class="upload-icon">📄</div>
+
+          <div class="upload-text">
+            <strong>Upload Study File</strong> or drag and drop here
+            <span>Supports .txt, .md, .csv, .json</span>
+          </div>
+
+          <button type="button" class="upload-btn" id="browseFileBtn">
+            Choose File
+          </button>
+        </div>
+
+        <div class="file-info" id="fileInfo" hidden>
+          <span id="fileName">No file selected</span>
+          <button type="button" class="remove-file-btn" id="removeFileBtn">
+            Remove
+          </button>
+        </div>
+
+        <label for="notes">Your Study Material</label>
+
+        <textarea
+          id="notes"
+          placeholder="Write your notes or study text here..."
+        ></textarea>
+
+        <div class="input-footer">
+          <span>Paste your text here</span>
+          <span id="charCount">0 characters</span>
+        </div>
+
+        <div class="settings-row">
+
+          <div class="setting">
+            <label for="task">Select AI Tool</label>
+            <select id="task">
+              <option value="summary">AI Notes Summary</option>
+              <option value="questions">Question Answers</option>
+              <option value="mcq">MCQ Quiz</option>
+              <option value="flashcards">Flashcards</option>
+              <option value="chat">AI Study Chat</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label for="languageOutput">Output Language</label>
+            <select id="languageOutput">
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button type="button" id="generate" class="generate-btn">
+          ✦ Generate with AI
+        </button>
+
+        <div class="result-area">
+          <div class="result-heading">
+            <h3>AI Generated Result</h3>
+            <button type="button" id="copyBtn" class="copy-btn">
+              Copy Result
+            </button>
+          </div>
+
+          <div id="result" aria-live="polite">
+            <div class="empty-result">
+              <span>✧</span>
+              <p>Your AI generated result will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with ❤️ for smarter learning | StudyGenius AI</p>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
+
